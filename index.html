@@ -110,6 +110,14 @@ dialog.comic{width:min(1000px,96vw);max-width:96vw;max-height:94vh;overflow:auto
 dialog.comic img{width:100%;max-width:none;max-height:none}
 .cabecera-faq{display:flex;align-items:center;gap:8px}
 .pregunta{font-family:var(--pixel);color:var(--deep)}
+#aviso{width:min(440px,92vw);padding:0;cursor:auto;overflow-x:hidden}
+#aviso p{padding:10px 16px 0;margin:0}
+#aviso::backdrop{background:var(--bg)}
+.aviso-botones{display:flex;gap:16px;justify-content:center;align-items:center;padding:16px}
+#entrar{font:16px var(--pixel);background:var(--main);color:var(--ink);border:2px solid var(--deep);border-radius:6px;padding:4px 22px;cursor:pointer}
+.tachado{background:var(--ink);color:transparent;border-radius:2px;padding:0 3px;cursor:pointer;user-select:none}
+.tachado.visto{background:var(--soft);color:var(--ink);cursor:auto;user-select:text}
+.sello-nivel{float:right;font:12px var(--pixel);border:2px solid var(--deep);color:var(--deep);padding:0 6px;transform:rotate(4deg);text-transform:uppercase;margin-left:8px}
 </style>
 </head>
 <body>
@@ -130,6 +138,13 @@ dialog.comic img{width:100%;max-width:none;max-height:none}
   </div>
 
   <dialog id="visor"><img alt=""></dialog>
+
+  <dialog id="aviso" aria-labelledby="aviso-t">
+    <div class="titulo-ventana"><span id="aviso-t">⚠ aviso de contenido</span></div>
+    <p>Esta web cuenta historias de ficción para adultos con temas duros: sangre y violencia explícita, experimentos y maltrato a menores, autolesiones, muerte, pérdida de un embarazo y canibalismo.</p>
+    <p>Si alguno te afecta, cuídate y entra solo si te apetece.</p>
+    <div class="aviso-botones"><button type="button" id="entrar">entrar</button><a href="https://www.google.com">salir</a></div>
+  </dialog>
 
   <footer><span>hecho con cariño</span><span>© 2026</span><span>sistema en construcción</span></footer>
 </div>
@@ -164,7 +179,7 @@ const OCS = [
     ],
     historia:[
   "A ver, cómo te lo explico... Nací como un proyecto, un trozo de carne en un experimento para crear armas biológicas y soldados perfectos para el gobierno. Todo ocurría en un complejo subterráneo inmenso, una especie de ciudad búnker construida bajo tierra. Tenía de todo: laboratorios que olían a desinfectante, pabellones médicos y una academia militar que funcionaba como escuela y prisión. Allí nos adiestraban para matar antes de que aprendiéramos a leer bien.",
-  "En ese infierno conocí a SP4. Yo lo llamé Splash. Era un niño maravilloso, pero terriblemente miedoso; el pobrecito temblaba cada vez que un supervisor le gritaba. Y como yo no podía soportar ver cómo lo lastimaban, siempre que él cometía un error o rompía una regla, yo daba un paso al frente. Me echaba la culpa de todo. Prefería mil veces que los golpes de los guardias me llovieran a mí con tal de mantenerlo a salvo. Supongo que por eso nos volvimos inseparables.",
+  "En ese infierno conocí a SP5. Yo lo llamé Splash. Era un niño maravilloso, pero terriblemente miedoso; el pobrecito temblaba cada vez que un supervisor le gritaba. Y como yo no podía soportar ver cómo lo lastimaban, siempre que él cometía un error o rompía una regla, yo daba un paso al frente. Me echaba la culpa de todo. Prefería mil veces que los golpes de los guardias me llovieran a mí con tal de mantenerlo a salvo. Supongo que por eso nos volvimos inseparables.",
   "Sabíamos que había una salida: el túnel prohibido. Era un pasadizo oscuro y sellado que, según los rumores de los otros niños, conectaba directamente con el mundo exterior. Cuando cumplimos diez años, decidimos jugárnosla. Esperamos a la noche y corrimos hacia el túnel, pensando que al cruzarlo seríamos libres. Pero nos tenían vigilados. Justo en la entrada nos emboscó una patrulla de contención. A mí me agarraron del pelo y me arrastraron de vuelta; a él... no sé cómo, pero lo perdí de vista.",
   "Me metieron en una celda de aislamiento. Cuatro paredes de hormigón desnudo, frío y oscuro. Pasé días encerrada, escuchando solo mi propia respiración. El miedo me estaba carcomiendo la cabeza, me dolía todo el cuerpo de la tensión de no saber qué me harían. Hasta que el megáfono de la pared crujió: 'Sal de la sala'. Cuando la puerta blindada se abrió, salí corriendo y dando saltitos de alegría. Qué estúpida fui. Pensé que solo querían pegarme un susto para que no lo volviera a intentar.",
   "Pero me equivocaba. Oh, Dios, cómo me equivocaba...",
@@ -246,6 +261,62 @@ const PREGUNTAS = [
   {"oc": "Jack", "p": "¿Qué te dijo tu clienta favorita la última vez?", "r": "¿Y por qué tendría un cliente favorito?"},
   {"oc": "Jack", "p": "¿Cocinas para alguien más?", "r": "Suelo cocinar para mi hijo, no lo suele decir pero en el fondo sé que lo aprecia."},
   {"oc": "Ares", "p": "¿Qué opinarías si tu novio te dijera que le han diagnosticado autismo?", "r": "Si me lo contara, lo primero que sentiría sería ternura por la confianza de abrirse conmigo sobre algo tan personal y se lo agradecería."},
+];
+
+/* archivos del búnker: lo que va entre [[ ]] sale tachado */
+const ARCHIVOS = [
+ [
+  "expediente_KZ4.doc",
+  "nivel 3",
+  [
+   "SUJETO: KZ4. Edad al registro: 6 años.",
+   "Puesto en la academia: [[primera de su promoción]].",
+   "Destaca en puntería, combate cuerpo a cuerpo y memoria táctica. Recorre el circuito de obstáculos en [[la mitad del tiempo exigido]].",
+   "Aprende una maniobra con verla una sola vez. Resiste el dolor y el aislamiento por encima de la media.",
+   "Observación del instructor: [[es el mejor soldado que hemos fabricado]]. Su único fallo es que protege a SP5."
+  ]
+ ],
+ [
+  "expediente_SP5.doc",
+  "nivel 3",
+  [
+   "SUJETO: SP5. Edad al registro: 6 años.",
+   "Rendimiento militar: deficiente. Llora, se bloquea y no dispara.",
+   "No es apto como soldado. Su valor está en [[el tejido]].",
+   "Destino asignado: [[materia prima. Su cuerpo se procesará como pasta biológica para fabricar armas]].",
+   "Fecha de procesado: [[al cumplir once años]]. No informar al sujeto ni a KZ4."
+  ]
+ ],
+ [
+  "incidente_tunnel.log",
+  "urgente",
+  [
+   "02:14. Los sujetos KZ4 y SP5, de diez años, abandonan el dormitorio.",
+   "02:31. Localizados en la entrada del túnel prohibido. La patrulla [[ya los estaba esperando]].",
+   "02:33. KZ4 retrasa a tres guardias para que SP5 pueda correr. SP5 [[no corre. Se queda mirando]].",
+   "Medida: aislamiento para KZ4. El director ordena adelantar [[el procedimiento de la caja]]."
+  ]
+ ],
+ [
+  "procedimiento_caja.pdf",
+  "nivel 5",
+  [
+   "Sujeto: KZ4. Testigo obligado: SP5.",
+   "Objetivo oficial: castigo ejemplar. Objetivo real: [[comprobar si el mejor ejemplar puede reconstruirse]].",
+   "Resultado: fallo de alarmas. SP5 entra en la sala y repara a KZ4 con [[sus propias venas]].",
+   "Nota a mano: [[el tejido de SP5 funciona mejor de lo previsto]]. No destruirlo todavía."
+  ]
+ ],
+ [
+  "informe_de_fuga.txt",
+  "clasificado",
+  [
+   "KZ4: huida por el túnel la misma noche. Paradero desconocido.",
+   "SP5: retenido tres años. Castigado con quemaduras en la cara. Conducta [[errática e imprevisible]].",
+   "A los trece años escapa antes de su traslado a la planta de armamento.",
+   "Orden: [[recuperar a los dos. A KZ4 entera. A SP5 como sea]]."
+  ]
+ ]
 ];
 
 /* Cada relación se escribe una sola vez y sale en las dos fichas.
@@ -344,7 +415,7 @@ function historia(h){
 function ficha(o){
   const otros = OCS.filter(x=>x!==o).map(x=>{
     const r = RELACIONES.find(r=>r.entre.includes(o.nombre)&&r.entre.includes(x.nombre));
-    return `<li><a href="#${slug(x.nombre)}"><b>${x.nombre}</b></a> · ${r ? `${r.tipo}<br>${r.texto}` : vacio(o.sinRelaciones ? "sin relación conocida" : "por escribir")}</li>`;
+    return `<li><a href="#${slug(x.nombre)}"><b>${x.nombre}</b></a> · ${r ? `${r.tipo}<br>${r.texto}` : vacio("no se conocen")}</li>`;
   }).join("");
   return barra(`C:\\ocs\\${o.nombre}&gt;`)
     + caja("propiedades", `<div class="cabecera-oc">${retrato(o,"grande")}<dl>
@@ -371,6 +442,13 @@ function preguntas(){
   }).join("");
 }
 
+function bunker(){
+  const tachar = t => t.replace(/\[\[(.+?)\]\]/g,'<span role="button" tabindex="0" class="tachado" aria-label="Destapar texto censurado">$1</span>');
+  return barra("C:\\bunker&gt; acceso no autorizado_") + ARCHIVOS.map(([nombre,nivel,lineas])=>
+    caja(nombre, `<div class="sello-nivel">${nivel}</div>${lineas.map(l=>`<p>${tachar(l)}</p>`).join("")}`)).join("")
+    + `<p class="vacio">Pincha en las partes tachadas para destaparlas.</p>`;
+}
+
 function relaciones(){
   const pos = OCS.map((o,i)=>{const a=-Math.PI/2+i*2*Math.PI/OCS.length; return [200+130*Math.cos(a), 170+130*Math.sin(a)]});
   const p = n => pos[OCS.findIndex(o=>o.nombre===n)];
@@ -390,12 +468,21 @@ function pintar(){
   const link = (id,txt,icono) => `<a href="#${id}" class="${ruta===id?"activo":""}"${ruta===id?' aria-current="page"':""}><span aria-hidden="true">${icono}</span>${txt}</a>`;
   $("menu").innerHTML = link("inicio","escritorio","⌂")
     + `<div class="etiqueta">carpetas: ocs</div>` + OCS.map(o=>link(slug(o.nombre),o.nombre,o.icono?`<img class="mini" src="${o.icono}" alt="">`:"✦")).join("")
-    + `<div class="etiqueta">programas</div>` + link("musica","música","♪") + link("preguntas","preguntas","?") + link("relaciones","relaciones","♡");
-  $("contenido").innerHTML = oc ? ficha(oc) : ruta==="musica" ? musica() : ruta==="preguntas" ? preguntas() : ruta==="relaciones" ? relaciones() : inicio();
+    + `<div class="etiqueta">programas</div>` + link("musica","música","♪") + link("preguntas","preguntas","?") + link("bunker","archivos búnker","▣") + link("relaciones","relaciones","♡");
+  $("contenido").innerHTML = oc ? ficha(oc) : ruta==="musica" ? musica() : ruta==="preguntas" ? preguntas() : ruta==="bunker" ? bunker() : ruta==="relaciones" ? relaciones() : inicio();
   document.querySelectorAll(".cd").forEach(mostrar);
 }
 addEventListener("hashchange", ()=>{pintar(); scrollTo(0,0)});
 pintar();
+let visto = false;
+try{ visto = sessionStorage.getItem("aviso")==="ok" }catch(e){}
+if(!visto){
+  $("aviso").showModal();
+  $("aviso").addEventListener("cancel", e=>e.preventDefault());
+}
+$("entrar").addEventListener("click", ()=>{ $("aviso").close(); try{ sessionStorage.setItem("aviso","ok") }catch(e){} });
+addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches(".tachado")){ e.preventDefault(); e.target.click(); } });
+addEventListener("click", e=>{ const t=e.target.closest(".tachado"); if(t){ t.classList.add("visto"); t.removeAttribute("aria-label"); } });
 addEventListener("click", e=>{
   const b = e.target.closest("figure button");
   if(b){ $("visor").classList.toggle("comic", b.parentElement.classList.contains("comic")); const i=$("visor").firstElementChild; i.src=b.firstElementChild.src; i.alt=b.firstElementChild.alt; $("visor").showModal(); }
