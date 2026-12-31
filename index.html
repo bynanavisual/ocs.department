@@ -108,6 +108,8 @@ figure.comic{grid-column:1/-1}
 figure.comic img{aspect-ratio:auto}
 dialog.comic{width:min(1000px,96vw);max-width:96vw;max-height:94vh;overflow:auto}
 dialog.comic img{width:100%;max-width:none;max-height:none}
+.cabecera-faq{display:flex;align-items:center;gap:8px}
+.pregunta{font-family:var(--pixel);color:var(--deep)}
 </style>
 </head>
 <body>
@@ -237,6 +239,14 @@ const OCS = [
     musica:[] }
 ];
 
+/* preguntas frecuentes: una línea por pregunta */
+const PREGUNTAS = [
+  {"oc": "Ded", "p": "¿Qué fue lo primero que te sorprendió del mundo exterior?", "r": "Pues la verdad... tardé en acostumbrarme bastante a la luz natural. ¡Tanto me molestaba que hasta tuve que usar gafas de sol por dos meses completos!"},
+  {"oc": "Freya", "p": "¿Qué pequeña cosa has conseguido hacer últimamente?", "r": "Conseguí acercarme a un perrito después de muchos años, es una pequeña victoria."},
+  {"oc": "Jack", "p": "¿Qué te dijo tu clienta favorita la última vez?", "r": "¿Y por qué tendría un cliente favorito?"},
+  {"oc": "Jack", "p": "¿Cocinas para alguien más?", "r": "Suelo cocinar para mi hijo, no lo suele decir pero en el fondo sé que lo aprecia."},
+];
+
 /* Cada relación se escribe una sola vez y sale en las dos fichas.
    Ejemplo (quítale las // para usarlo):                                   */
 const RELACIONES = [
@@ -329,7 +339,14 @@ function ficha(o){
 }
 
 function musica(){
-  return barra("C:\\\\musica&gt;") + OCS.map(o=>caja(o.nombre+".m3u", reproductor(o))).join("");
+  return barra("C:\\musica&gt;") + OCS.map(o=>caja(o.nombre+".m3u", reproductor(o))).join("");
+}
+
+function preguntas(){
+  return barra("C:\\preguntas&gt;") + OCS.map(o=>{
+    const suyas = PREGUNTAS.filter(x=>x.oc===o.nombre); if(!suyas.length) return "";
+    return caja(o.nombre+".faq", `<div class="cabecera-faq">${o.icono?`<img class="avatar" src="${o.icono}" alt="">`:""}<a href="#${slug(o.nombre)}"><b>${o.nombre}</b></a></div><ul>${suyas.map(x=>`<li><span class="pregunta">&gt; ${x.p}</span><br>${x.r}</li>`).join("")}</ul>`);
+  }).join("");
 }
 
 function relaciones(){
@@ -351,8 +368,8 @@ function pintar(){
   const link = (id,txt,icono) => `<a href="#${id}" class="${ruta===id?"activo":""}"${ruta===id?' aria-current="page"':""}><span aria-hidden="true">${icono}</span>${txt}</a>`;
   $("menu").innerHTML = link("inicio","escritorio","⌂")
     + `<div class="etiqueta">carpetas: ocs</div>` + OCS.map(o=>link(slug(o.nombre),o.nombre,o.icono?`<img class="mini" src="${o.icono}" alt="">`:"✦")).join("")
-    + `<div class="etiqueta">programas</div>` + link("musica","música","♪") + link("relaciones","relaciones","♡");
-  $("contenido").innerHTML = oc ? ficha(oc) : ruta==="musica" ? musica() : ruta==="relaciones" ? relaciones() : inicio();
+    + `<div class="etiqueta">programas</div>` + link("musica","música","♪") + link("preguntas","preguntas","?") + link("relaciones","relaciones","♡");
+  $("contenido").innerHTML = oc ? ficha(oc) : ruta==="musica" ? musica() : ruta==="preguntas" ? preguntas() : ruta==="relaciones" ? relaciones() : inicio();
   document.querySelectorAll(".cd").forEach(mostrar);
 }
 addEventListener("hashchange", ()=>{pintar(); scrollTo(0,0)});
