@@ -201,7 +201,7 @@ const OCS = [
       { titulo:"From the Inside", artista:"Linkin Park", portada:IMG.meteora },
       { titulo:"So Close", artista:"Alice in Chains", portada:IMG.aic }
     ] },
-  { nombre:"Ares", icono:IMG.aresIcono, foto:IMG.aresIcono, cumple:"08 / 11 (escorpio)", edad:"26", genero:"masculino", pronombres:"he/him", especie:"humano", orientacion:"gay", personalidad:"tranquilo, observador, terco y muy soñador", historia:["En mi casa había diecisiete habitaciones y en ninguna se me esperaba. Mi hermana pequeña era la buena. Cuando rompía algo, lloraba antes de que nadie preguntara, y me miraban a mí. Con los años dejé de defenderme. Era más rápido pedir perdón.", "Lo único que no podían quitarme estaba encima del tejado.", "A los diecinueve metí en una mochila un mapa del cielo, unos prismáticos y las gafas de mi abuelo, y subí al monte. Nadie vino a buscarme.", "Allí aprendí los nombres de las estrellas, sus distancias y cuánto tarda su luz en llegar. También aprendí mi carta astral. Sé que los planetas no tienen la culpa de mi familia, pero hay noches en las que prefiero pensar que Saturno estaba de mal humor.", "Entonces apareció Sherlook, con una linterna que me estropeó una hora de observación. Me enfadé. Me preguntó qué buscaba y estuve hablando hasta que amaneció.", "Volvió la noche siguiente. Y la otra.", "Ahora tenemos una casa pequeña con una ventana enorme. Sigo mirando el cielo, pero ya no quiero irme a vivir allí arriba."], musica:[{"titulo": "La increíble historia del hombre que podía volar pero no sabía cómo", "artista": "IZAL"}, {"titulo": "Escorpio y Sagitario", "artista": "Arde Bogotá"}, {"titulo": "La mujer de verde", "artista": "IZAL"}] },
+  { nombre:"Ares", icono:IMG.aresIcono, foto:IMG.aresIcono, cumple:"08 / 11 (escorpio)", edad:"26", genero:"masculino", pronombres:"he/him", especie:"humano", orientacion:"gay", personalidad:"tranquilo, observador, terco y muy soñador", historia:["En mi casa había diecisiete habitaciones y en ninguna se me esperaba. Mi hermana pequeña era la buena. Cuando rompía algo, lloraba antes de que nadie preguntara, y me miraban a mí. Con los años dejé de defenderme. Era más rápido pedir perdón.", "Lo único que no podían quitarme estaba encima del tejado.", "A los diecinueve metí en una mochila un mapa del cielo, unos prismáticos y las gafas de mi abuelo, y subí al monte. Nadie vino a buscarme.", "Allí aprendí los nombres de las estrellas, sus distancias y cuánto tarda su luz en llegar. También aprendí mi carta astral. Sé que los planetas no tienen la culpa de mi familia, pero hay noches en las que prefiero pensar que Saturno estaba de mal humor.", "Entonces apareció Sherlook, con una linterna que me estropeó una hora de observación. Me enfadé. Me preguntó qué buscaba y estuve hablando hasta que amaneció.", "Volvió la noche siguiente. Y la otra.", "Ahora tenemos una casa pequeña con una ventana enorme. Sigo mirando el cielo, pero ya no quiero irme a vivir allí arriba."], musica:[{"clave": ["izal", "hombre que podia volar"], "titulo": "La increíble historia del hombre que podía volar pero no sabía cómo", "artista": "IZAL"}, {"clave": ["arde bogota", "escorpio"], "titulo": "Escorpio y Sagitario", "artista": "Arde Bogotá"}, {"clave": ["izal", "mujer de verde"], "titulo": "La mujer de verde", "artista": "IZAL"}] },
   { nombre:"Freya", icono:IMG.freyaIcono, foto:IMG.freyaPerfil,
     cumple:"04 / 10", edad:"24", genero:"femenino", pronombres:"she/her/ella",
     especie:"humana", orientacion:"lesbiana / arroace", personalidad:"hipervigilante y evasiva",
@@ -231,12 +231,12 @@ const OCS = [
   "La chica que una vez se ofreció voluntaria para la misión más peligrosa de la agencia sin dudarlo ahora tarda veinte minutos en juntar el valor para sacar la basura.",
   "Nadie le pregunta qué le pasó. Ella tampoco lo cuenta. Pero a veces, de noche, se pasa los dedos por los colmillos rotos y piensa que lo peor no fue lo que le hicieron. Lo peor fue lo que se hizo ella misma, con sus propias manos, tratando desesperadamente de volver a ser alguien que ya no existía."
 ],
-    musica:[{"titulo": "The Art of Driving", "artista": "Black Box Recorder"}, {"titulo": "Club de fans de John Boy", "artista": "Love of Lesbian"}, {"titulo": "Born to Die", "artista": "Lana Del Rey"}] },
+    musica:[{"clave": ["black box recorder", "art of driving"], "titulo": "The Art of Driving", "artista": "Black Box Recorder"}, {"clave": ["love of lesbian", "john boy"], "titulo": "Club de fans de John Boy", "artista": "Love of Lesbian"}, {"clave": ["lana del rey", "born to die"], "titulo": "Born to Die", "artista": "Lana Del Rey"}] },
   { nombre:"Jack", icono:IMG.jackIcono, foto:IMG.jackPerfil,
     cumple:"13 / 11", edad:"32", genero:"masculino", pronombres:"he/him",
     especie:"humano", orientacion:"bisexual", personalidad:"serio y educado",
     historia:["Después de años trabajando con animales en una industria cárnica, Jack empezó a cuestionar por qué ciertas especies podían convertirse en alimento y otras no. Su conclusión no fue que los humanos fueran especiales, sino que las fronteras morales dependían más de la costumbre que de la naturaleza."], galeria:[ { src:IMG.jackComic, pie:"comic_jack.png", comic:true } ],
-    musica:[{"titulo": "Suite para violonchelo n.º 1: Preludio", "artista": "J. S. Bach"}, {"titulo": "Gymnopédie n.º 1", "artista": "Erik Satie"}, {"titulo": "Blue in Green", "artista": "Miles Davis"}] }
+    musica:[{"clave": ["bach", "cello", "prelude"], "titulo": "Suite para violonchelo n.º 1: Preludio", "artista": "J. S. Bach"}, {"clave": ["satie", "gymnop"], "titulo": "Gymnopédie n.º 1", "artista": "Erik Satie"}, {"clave": ["miles davis", "blue in green"], "titulo": "Blue in Green", "artista": "Miles Davis"}] }
 ];
 
 /* preguntas frecuentes: una línea por pregunta */
@@ -294,9 +294,30 @@ const reproductor = o => {
 const pista = {};          // canción elegida de cada oc
 const q = (cd,c) => cd.querySelector(c);
 
+// portada oficial pedida a Apple (solo si la canción no tiene una puesta a mano)
+const normal = t => (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let turno = 0;
+function buscarPortada(cd,m){
+  if(m.portada || !m.clave || m.pidiendo) return;
+  m.pidiendo = true;
+  const fn = "apple" + (++turno), sc = document.createElement("script");
+  const fin = () => { delete window[fn]; sc.remove(); };
+  window[fn] = d => {
+    fin();
+    const r = (d.results||[]).find(r => r.artworkUrl100 && m.clave.every(c => normal(`${r.artistName} ${r.trackName} ${r.collectionName}`).includes(c)));
+    if(!r) return;
+    m.portada = r.artworkUrl100.replace("100x100","600x600");
+    document.querySelectorAll(".cd").forEach(mostrar);
+  };
+  sc.onerror = () => { fin(); m.pidiendo = false; };
+  sc.src = `https://itunes.apple.com/search?country=ES&entity=song&limit=50&term=${encodeURIComponent(m.clave.join(" "))}&callback=${fn}`;
+  document.head.appendChild(sc);
+}
+
 function mostrar(cd){
   const lista = OCS[cd.dataset.oc].musica; if(!lista.length) return;
   const i = pista[cd.dataset.oc]||0, m = lista[i];
+  buscarPortada(cd,m);
   q(cd,".cd-artista").value = i; q(cd,".cd-pista").value = i;
   q(cd,".cd-portada").innerHTML = m.portada ? `<img src="${m.portada}" alt="Portada de ${m.titulo}">` : "💿 sin portada";
   q(cd,".cd-estado").textContent = `pista ${i+1} de ${lista.length}`;
