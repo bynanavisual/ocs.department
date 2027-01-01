@@ -63,6 +63,8 @@ li{padding:7px 0;border-bottom:1px dashed var(--main)}
 li:last-child{border-bottom:0}
 .vacio{opacity:.7;font-style:italic}
 .mapa{width:100%;height:auto;display:block}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:10px;font-size:13px}
+.punto{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--ink);margin-right:5px;vertical-align:-1px}
 footer{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:2px solid var(--main);border-radius:14px;background:var(--pale);padding:6px;margin-top:14px}
 footer span{font:400 13px var(--pixel);color:var(--deep);background:var(--paper);border:1px solid var(--main);border-radius:5px;padding:0 10px}
 @media (max-width:560px){
@@ -323,11 +325,20 @@ const ARCHIVOS = [
 
 /* Cada relación se escribe una sola vez y sale en las dos fichas.
    Ejemplo (quítale las // para usarlo):                                   */
+/* colores del mapa. En cada relación pon colores:["amistad"] (o dos, si son las dos cosas) */
+const COLORES = {
+  familia:  ["#7b4fd6","familia"],
+  amistad:  ["#3f9b3f","amistad"],
+  pareja:   ["#e0479e","pareja o crush"],
+  socios:   ["#d99a00","socios o trabajo"],
+  enemigos: ["#c62f2f","enemigos"]
+};
+
 const RELACIONES = [
-  { entre:["Alaric","Jack"], tipo:"socios y muy buenos amigos", texto:"Jack extrae la sangre de sus víctimas y Alaric la convierte en vino. El negocio empezó una amistad de las buenas." },
-  { entre:["Alaric","Yuki"], tipo:"medio hermanos y enemigos", texto:"Comparten madre, la reina de Vaelmoor. Yuki le desprecia por ser todo lo que a él le negaron, y Alaric responde estudiándolo con calma, lo que le enfurece todavía más." },
-  { entre:["Ded","Splash"], tipo:"inseparables", texto:"Se conocieron en el complejo. Ded se echaba la culpa de sus errores para protegerle. Intentaron escapar juntos por el túnel prohibido, y Splash cosió a Ded para salvarle la vida." },
-  { entre:["Splash","Jack"], tipo:"padre e hijo", texto:"A los trece años, Splash acabó herido en la carnicería de Jack, que le limpió la sangre en vez de entregarlo. Jack no es su padre biológico, pero se tratan como padre e hijo." },
+  { entre:["Alaric","Jack"], colores:["socios","amistad"], tipo:"socios y muy buenos amigos", texto:"Jack extrae la sangre de sus víctimas y Alaric la convierte en vino. El negocio empezó una amistad de las buenas." },
+  { entre:["Alaric","Yuki"], colores:["familia","enemigos"], tipo:"medio hermanos y enemigos", texto:"Comparten madre, la reina de Vaelmoor. Yuki le desprecia por ser todo lo que a él le negaron, y Alaric responde estudiándolo con calma, lo que le enfurece todavía más." },
+  { entre:["Ded","Splash"], colores:["amistad"], tipo:"inseparables", texto:"Se conocieron en el complejo. Ded se echaba la culpa de sus errores para protegerle. Intentaron escapar juntos por el túnel prohibido, y Splash cosió a Ded para salvarle la vida." },
+  { entre:["Splash","Jack"], colores:["familia"], tipo:"padre e hijo", texto:"A los trece años, Splash acabó herido en la carnicería de Jack, que le limpió la sangre en vez de entregarlo. Jack no es su padre biológico, pero se tratan como padre e hijo." },
 ];
 
 /* =========================================================
@@ -419,7 +430,7 @@ function historia(h){
 function ficha(o){
   const otros = OCS.filter(x=>x!==o).map(x=>{
     const r = RELACIONES.find(r=>r.entre.includes(o.nombre)&&r.entre.includes(x.nombre));
-    return `<li><a href="#${slug(x.nombre)}"><b>${x.nombre}</b></a> · ${r ? `${r.tipo}<br>${r.texto}` : vacio("no se conocen")}</li>`;
+    return `<li><a href="#${slug(x.nombre)}"><b>${x.nombre}</b></a> · ${r ? `${puntos(r)}${r.tipo}<br>${r.texto}` : vacio("no se conocen")}</li>`;
   }).join("");
   return barra(`C:\\ocs\\${o.nombre}&gt;`)
     + caja("propiedades", `<div class="cabecera-oc">${retrato(o,"grande")}<dl>
@@ -453,16 +464,25 @@ function bunker(){
     + `<p class="vacio">Pincha en las partes tachadas para destaparlas.</p>`;
 }
 
+const punto = c => `<i class="punto" style="background:${COLORES[c][0]}" title="${COLORES[c][1]}"></i>`;
+const puntos = r => r.colores.map(punto).join("");
+
 function relaciones(){
   const pos = OCS.map((o,i)=>{const a=-Math.PI/2+i*2*Math.PI/OCS.length; return [200+130*Math.cos(a), 170+130*Math.sin(a)]});
   const p = n => pos[OCS.findIndex(o=>o.nombre===n)];
-  const lineas = RELACIONES.map(r=>{const [a,b]=r.entre.map(p); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#3b7d75" stroke-width="2"/>`}).join("");
+  // una raya por color; si hay dos, van en paralelo
+  const lineas = RELACIONES.map(r=>{
+    const [a,b]=r.entre.map(p), dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy);
+    return r.colores.map((c,i)=>{const m=(i-(r.colores.length-1)/2)*6, x=-dy/d*m, y=dx/d*m;
+      return `<line x1="${a[0]+x}" y1="${a[1]+y}" x2="${b[0]+x}" y2="${b[1]+y}" stroke="${COLORES[c][0]}" stroke-width="4"/>`}).join("");
+  }).join("");
+  const leyenda = `<div class="leyenda">${Object.keys(COLORES).map(c=>`<span>${punto(c)}${COLORES[c][1]}</span>`).join("")}<span>sin raya: no se conocen</span></div>`;
   const nodos = OCS.map((o,i)=>`<a href="#${slug(o.nombre)}"><circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="33" fill="#cfebe7" stroke="#81ccc3" stroke-width="3"/>
     <text x="${pos[i][0]}" y="${pos[i][1]+5}" text-anchor="middle" font-family="DotGothic16,monospace" font-size="15" fill="#27403d">${o.nombre}</text></a>`).join("");
   return barra("C:\\relaciones&gt;")
-    + caja("mapa.exe", `<svg class="mapa" viewBox="0 0 400 326">${lineas}${nodos}</svg>`)
+    + caja("mapa.exe", `<svg class="mapa" viewBox="0 0 400 326">${lineas}${nodos}</svg>${leyenda}`)
     + caja("detalles.txt", RELACIONES.length
-        ? `<ul>${RELACIONES.map(r=>`<li><b>${r.entre.join(" & ")}</b> · ${r.tipo}<br>${r.texto}</li>`).join("")}</ul>`
+        ? `<ul>${RELACIONES.map(r=>`<li>${puntos(r)}<b>${r.entre.join(" & ")}</b> · ${r.tipo}<br>${r.texto}</li>`).join("")}</ul>`
         : vacio("Aún no hay relaciones escritas."));
 }
 
